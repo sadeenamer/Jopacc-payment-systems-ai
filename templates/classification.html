@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Classification Prediction</title>
+</head>
+
+<body>
+
+    <h1>Classification Prediction</h1>
+
+    <p>Predict Activity Level</p>
+
+    <form method="POST">
+
+        <label>Payment System:</label>
+        <select name="system" required>
+            <option value="CliQ">CliQ</option>
+            <option value="JoMoPay">JoMoPay</option>
+            <option value="ACH">ACH</option>
+            <option value="ECCU">ECCU</option>
+            <option value="eFAWATEERcom">eFAWATEERcom</option>
+        </select>
+
+        <br><br>
+
+        <label>Report Year:</label>
+        <input type="number" name="report_year" required>
+
+        <br><br>
+
+        <label>Total Users:</label>
+        <input type="number" name="users_total" required>
+
+        <br><br>
+
+        <label>Total Transactions:</label>
+        <input type="number" name="transactions_total" required>
+
+        <br><br>
+
+        <label>Existing Users:</label>
+        <input type="number" name="user_existing_count" required>
+
+        <br><br>
+
+        <label>New Users:</label>
+        <input type="number" name="user_new_count" required>
+
+        <br><br>
+
+        <label>Jordanian Users:</label>
+        <input type="number" name="user_jordanian_count" required>
+
+        <br><br>
+
+        <label>Non-Jordanian Users:</label>
+        <input type="number" name="user_non_jordanian_count" required>
+
+        <br><br>
+
+        <label>Male Users:</label>
+        <input type="number" name="user_male_count" required>
+
+        <br><br>
+
+        <label>Female Users:</label>
+        <input type="number" name="user_female_count" required>
+
+        <br><br>
+
+        <label>Users Under 30:</label>
+        <input type="number" name="user_age_under_30_count" required>
+
+        <br><br>
+
+        <label>Users Age 31-50:</label>
+        <input type="number" name="user_age_31_50_count" required>
+
+        <br><br>
+
+        <label>Users Age 51+:</label>
+        <input type="number" name="user_age_51_plus_count" required>
+
+        <br><br>
+
+        <label>Cash Out Transactions:</label>
+        <input type="number" name="tx_cash_out_count" required>
+
+        <br><br>
+
+        <label>Returned Cheque Rate (%):</label>
+        <input
+            type="number"
+            step="any"
+            name="returned_cheque_count_rate_pct"
+            required
+        >
+
+        <br><br>
+
+        <button type="submit">
+            Predict
+        </button>
+
+    </form>
+
+
+    {% if prediction is defined %}
+
+        <hr>
+
+        <h2>Prediction Comparison</h2>
+
+    <p>
+         Original Model Prediction:
+         <b>{{ prediction }}</b>
+    </p>
+
+    <p>
+          Fair Model Prediction:
+     <b>{{ fair_prediction }}</b>
+    </p>
+        <h2>SHAP Explanation</h2>
+
+        {{ shap_result | safe }}
+
+        <h2>LIME Explanation</h2>
+
+        {{ lime_result | safe }}
+
+        <h2>LLM Explanation</h2>
+
+        <p>
+            {{ llm_explanation }}
+        </p>
+
+    {% endif %}
+
+
+    <br>
+
+    <a href="/">Back to Home</a>
+
+</body>
+
+</html>

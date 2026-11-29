@@ -1,0 +1,10 @@
+flask
+numpy
+pandas
+scikit-learn
+joblib
+shap
+lime
+scikit-fuzzy
+groq
+matplotlib

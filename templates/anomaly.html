@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Anomaly Detected</title>
+</head>
+
+<body>
+
+    <h1>Anomaly Detected</h1>
+
+    <p>Status: {{ status }}</p>
+
+    <p>Anomaly Score: {{ score }}</p>
+
+    <h3>Unusual Input Features</h3>
+
+    <ul>
+        {% for feature in unusual_features %}
+            <li>{{ feature }}</li>
+        {% endfor %}
+    </ul>
+
+    <p>
+        Prediction was stopped because the entered
+        data may be outside the reliable operating
+        range of the prediction models.
+    </p>
+
+    <a href="/">
+        <button>Enter New Data</button>
+    </a>
+
+</body>
+
+</html>

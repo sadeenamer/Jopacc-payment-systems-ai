@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>RL Payment-System Intervention</title>
+</head>
+
+<body>
+
+    <h1>Reinforcement Learning Intervention Simulator</h1>
+
+    <p>
+        Select a payment system, enter its current transaction data,
+        and the available intervention budget.
+    </p>
+
+
+    <form method="POST">
+
+        <label>Payment System:</label>
+
+        <select name="system" required>
+
+            <option value="ACH">ACH</option>
+            <option value="CliQ">CliQ</option>
+            <option value="ECCU">ECCU</option>
+            <option value="JoMoPay">JoMoPay</option>
+            <option value="eFAWATEERcom">eFAWATEERcom</option>
+
+        </select>
+
+        <br><br>
+
+
+        <label>Transactions Total:</label>
+
+        <input
+            type="number"
+            name="transactions_total"
+            min="0"
+            step="1"
+            required
+        >
+
+        <br><br>
+
+
+        <label>Transaction Value (JOD):</label>
+
+        <input
+            type="number"
+            name="transaction_value_jod"
+            min="0"
+            step="any"
+            required
+        >
+
+        <br><br>
+
+
+        <label>Intervention Budget:</label>
+
+        <input
+            type="number"
+            name="budget"
+            min="0"
+            required
+        >
+
+        <br><br>
+
+
+        <button type="submit">
+            Recommend Intervention
+        </button>
+
+    </form>
+
+
+    {% if sequence is defined %}
+
+        <hr>
+
+        <h2>Intervention Result</h2>
+
+        <p>
+            <strong>Payment System:</strong>
+            {{ system }}
+        </p>
+
+        <p>
+            <strong>Transactions Total:</strong>
+            {{ transactions_total }}
+        </p>
+
+        <p>
+            <strong>Transaction Value (JOD):</strong>
+            {{ transaction_value_jod }}
+        </p>
+
+        <p>
+            <strong>Starting Budget:</strong>
+            {{ budget }}
+        </p>
+
+
+        {% if sequence %}
+
+            <h3>Recommended Intervention Sequence</h3>
+
+            {% for result in sequence %}
+
+                <h4>Step {{ result.step }}</h4>
+
+                <p>
+                    <strong>Recommended Action:</strong>
+                    {{ result.action }}
+                </p>
+
+                <p>
+                    <strong>Current State:</strong>
+                    {{ result.current_state }}
+                </p>
+
+                <p>
+                    <strong>Next Simulated State:</strong>
+                    {{ result.next_state }}
+                </p>
+
+                <p>
+                    <strong>Reward:</strong>
+                    {{ result.reward }}
+                </p>
+
+                <p>
+                    <strong>Intervention Cost:</strong>
+                    {{ result.cost }}
+                </p>
+
+                <p>
+                    <strong>Remaining Budget:</strong>
+                    {{ result.remaining_budget }}
+                </p>
+
+                <br>
+
+            {% endfor %}
+
+        {% else %}
+
+            <p>
+                No intervention is required for the current state
+                or the available budget is insufficient.
+            </p>
+
+        {% endif %}
+
+
+        <h3>Important Note</h3>
+
+        <p>
+            The intervention outcomes and state transitions are simulated.
+            The dataset does not contain actual intervention records.
+        </p>
+
+    {% endif %}
+
+
+    <br>
+
+    <a href="/">
+        Back to Home
+    </a>
+
+</body>
+
+</html>

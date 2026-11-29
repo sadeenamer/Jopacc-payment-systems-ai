@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>JoPACC Mission Control Portal</title>
+</head>
+
+<body>
+
+    <h1>JoPACC Mission Control Portal</h1>
+
+
+
+    {% if mode != "models" and not validated %}
+
+        <p>
+            Select the analysis component you want to use.
+        </p>
+
+        <h2>Choose Analysis</h2>
+
+
+
+        <a href="/?mode=models">
+            <button>
+                Models (Regression / Classification)
+            </button>
+        </a>
+
+        <br><br>
+
+
+
+        <a href="/rl">
+            <button>
+                Reinforcement Learning
+            </button>
+        </a>
+
+        <br><br>
+
+
+
+        <a href="/fuzzy">
+            <button>
+                Fuzzy Logic
+            </button>
+        </a>
+
+
+
+    {% elif validated %}
+
+        <h2>Input Validation Result</h2>
+
+        <p>
+            <strong>Status:</strong>
+            {{ status }}
+        </p>
+
+        <p>
+            <strong>Anomaly Score:</strong>
+            {{ score }}
+        </p>
+
+        <p>
+            The input is normal and can continue
+            to the prediction models.
+        </p>
+
+
+        <h2>Choose Prediction Model</h2>
+
+        <a href="/regression">
+            <button>
+                Regression
+            </button>
+        </a>
+
+        <a href="/classification">
+            <button>
+                Classification
+            </button>
+        </a>
+
+
+        <br><br>
+
+        <a href="/">
+            Back to Home
+        </a>
+
+
+   
+    {% else %}
+
+        <h2>Models - Input Validation</h2>
+
+        <p>
+            Enter the payment system data.
+            The data will first be checked for anomalies.
+        </p>
+
+
+        <form action="/validate" method="POST">
+
+
+            <label>Payment System:</label>
+
+            <select name="system" required>
+
+                <option value="ACH">ACH</option>
+                <option value="CliQ">CliQ</option>
+                <option value="ECCU">ECCU</option>
+                <option value="JoMoPay">JoMoPay</option>
+                <option value="eFAWATEERcom">
+                    eFAWATEERcom
+                </option>
+
+            </select>
+
+            <br><br>
+
+
+            <label>Report Year:</label>
+
+            <input
+                type="number"
+                name="report_year"
+                required
+            >
+
+            <br><br>
+
+
+            <label>Total Users:</label>
+
+            <input
+                type="number"
+                name="users_total"
+                required
+            >
+
+            <br><br>
+
+
+            <label>Total Transactions:</label>
+
+            <input
+                type="number"
+                name="transactions_total"
+                required
+            >
+
+            <br><br>
+
+
+            <label>Existing Users:</label>
+
+            <input
+                type="number"
+                name="user_existing_count"
+                required
+            >
+
+            <br><br>
+
+
+            <label>New Users:</label>
+
+            <input
+                type="number"
+                name="user_new_count"
+                required
+            >
+
+            <br><br>
+
+
+            <label>Jordanian Users:</label>
+
+            <input
+                type="number"
+                name="user_jordanian_count"
+                required
+            >
+
+            <br><br>
+
+
+            <label>Non-Jordanian Users:</label>
+
+            <input
+                type="number"
+                name="user_non_jordanian_count"
+                required
+            >
+
+            <br><br>
+
+
+            <label>Male Users:</label>
+
+            <input
+                type="number"
+                name="user_male_count"
+                required
+            >
+
+            <br><br>
+
+
+            <label>Female Users:</label>
+
+            <input
+                type="number"
+                name="user_female_count"
+                required
+            >
+
+            <br><br>
+
+
+            <label>Users Under 30:</label>
+
+            <input
+                type="number"
+                name="user_age_under_30_count"
+                required
+            >
+
+            <br><br>
+
+
+            <label>Users Age 31-50:</label>
+
+            <input
+                type="number"
+                name="user_age_31_50_count"
+                required
+            >
+
+            <br><br>
+
+
+            <label>Users Age 51+:</label>
+
+            <input
+                type="number"
+                name="user_age_51_plus_count"
+                required
+            >
+
+            <br><br>
+
+
+            <label>Cash Out Transactions:</label>
+
+            <input
+                type="number"
+                name="tx_cash_out_count"
+                required
+            >
+
+            <br><br>
+
+
+            <label>Returned Cheque Rate (%):</label>
+
+            <input
+                type="number"
+                step="any"
+                name="returned_cheque_count_rate_pct"
+                required
+            >
+
+            <br><br>
+
+
+            <button type="submit">
+                Validate Input
+            </button>
+
+        </form>
+
+
+        <br>
+
+        <a href="/">
+            Back to Home
+        </a>
+
+    {% endif %}
+
+
+</body>
+
+</html>
